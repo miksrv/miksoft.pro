@@ -17,7 +17,7 @@ yarn prettier:fix     # Auto-fix formatting
 
 Run a single test file: `yarn test components/hero/Hero.test.tsx`
 
-**Package manager**: Yarn 4.9.2 (use `yarn`, not `npm`). Node version pinned in `.nvmrc` (20.11.0).
+**Package manager**: Yarn 4.19.0 (use `yarn`, not `npm`). Node version pinned in `.nvmrc` (24.18.0).
 
 ## Stack & Dependencies
 
