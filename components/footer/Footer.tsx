@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
     return (
         <footer className={styles.footer}>
             <span>
-                {'Based in California · Open to a good conversation. '}
+                {`Based in ${data?.biography?.location?.split(',')[0]} · Open to a good conversation. `}
                 <button
                     className={'textLink'}
                     type={'button'}

@@ -17,6 +17,17 @@ describe('Footer Component', () => {
         expect(screen.getByText(new RegExp(data.biography.name))).toBeInTheDocument()
     })
 
+    it('renders the location from site data', () => {
+        render(
+            <DataProvider>
+                <Footer />
+            </DataProvider>
+        )
+
+        const city = data.biography.location.split(',')[0]
+        expect(screen.getByText(new RegExp(`Based in ${city}`))).toBeInTheDocument()
+    })
+
     it('links to the site source code and renders the Say hi button', () => {
         render(
             <DataProvider>
