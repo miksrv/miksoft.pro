@@ -37,7 +37,7 @@ No animation library: the redesign removed framer-motion deliberately.
 
 **Design intent** (do not regress): the page is deliberately quiet. No GitHub activity widgets, no animated counters, no skill percentage bars, no tag clouds, no age/birthDate anywhere. Numbers on the page must be about work (years, coverage %, scale), never vanity metrics. One accent color (amber `--highlight-color`), used sparingly: badges, link hovers.
 
-**Data**: `DataProvider` (`utils/DataProvider.tsx`) wraps the app in `_app.tsx`; reads `/public/data.json` at build time, exposed via `useSiteData()`. Types are inferred from the JSON itself (`typeof data`).
+**Data**: `DataProvider` (`utils/DataProvider.tsx`) wraps the app in `_app.tsx`; reads `/public/data.json` at build time, exposed via `useSiteData()`, which is never null (the context defaults to the bundled JSON, so no `?.` on site data). Types are inferred from the JSON itself (`SiteData = typeof data`). Site URL/host and the source repo URL live in `utils/constants.ts`; all helpers are exported from `@/utils`.
 
 **Email obfuscation**: the address never appears as plain text in HTML, JSON, or the static export. `data.json` stores it as reversed `[user, domain]` parts (`emailParts`); `utils/email.ts` (`buildEmail`) assembles it in the browser on click. `PrintResume` assembles it in a `useEffect` so it stays out of the prerendered markup. Keep it that way.
 
@@ -55,24 +55,25 @@ No animation library: the redesign removed framer-motion deliberately.
 
 ## Component Inventory
 
-| Component     | Purpose                                                                                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Hero`        | Photo (80px), name, title, location/timezone, one-sentence lead                                                                                                                                                               |
-| `Now`         | Narrative bio paragraphs (with `**bold**` markers via `renderBold`), contact links row, email reveal + copy, Resume (print), Save contact (vCard)                                                                             |
-| `Experience`  | Collapsible `<details>` role rows: role · org description (no company names — intentional), Contract/Part-time badges, years + computed duration, bullets, stack line; first role open by default; static "Earlier roles" row |
-| `Projects`    | Featured cards (favicon icons from `/public/images/icons/`, wide cards for CubeSat/observatory, sub-project pills) + compact list rows + "More on GitHub"                                                                     |
-| `Stack`       | Four text rows (Leadership / Engineering / Platform / AI), no percentages                                                                                                                                                     |
-| `ThemeToggle` | Fixed sun/moon button, top-right corner                                                                                                                                                                                       |
-| `Footer`      | "Say hi" (mailto), copyright, open-source link                                                                                                                                                                                |
-| `PrintResume` | Hidden print-only resume layout (`aria-hidden`)                                                                                                                                                                               |
-| `StarField`   | Canvas starfield — **404 page only** (easter egg), not on the main page                                                                                                                                                       |
-| `Icon`        | SVG icon switch (github, telegram, linkedin, web, social, left, right, sun, moon)                                                                                                                                             |
+| Component      | Purpose                                                                                                                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Hero`         | Photo (80px), name, title, location/timezone, one-sentence lead                                                                                                                                                               |
+| `Now`          | Narrative bio paragraphs (with `**bold**` markers via `renderBold`), contact links row, email reveal + copy, Resume (print), Save contact (vCard)                                                                             |
+| `Experience`   | Collapsible `<details>` role rows: role · org description (no company names — intentional), Contract/Part-time badges, years + computed duration, bullets, stack line; first role open by default; static "Earlier roles" row |
+| `Projects`     | Featured cards (favicon icons from `/public/images/icons/`, wide cards for CubeSat/observatory, sub-project pills) + compact list rows + "More on GitHub"                                                                     |
+| `Stack`        | Four text rows (Leadership / Engineering / Platform / AI), no percentages                                                                                                                                                     |
+| `ThemeToggle`  | Fixed sun/moon button, top-right corner                                                                                                                                                                                       |
+| `Footer`       | "Say hi" (mailto), copyright, open-source link                                                                                                                                                                                |
+| `PrintResume`  | Hidden print-only resume layout (`aria-hidden`)                                                                                                                                                                               |
+| `StarField`    | Canvas starfield — **404 page only** (easter egg), not on the main page                                                                                                                                                       |
+| `Icon`         | SVG icon switch (github, telegram, linkedin, sun, moon)                                                                                                                                                                       |
+| `ExternalLink` | `<a>` with `target="_blank"` + `rel="noopener noreferrer"`; use it for every off-site link instead of `next/link`                                                                                                             |
 
 ## Special Cases
 
 - **No company names in experience** — deliberate anonymity; roles carry an industry description ("US enterprise software company") instead. Don't add names.
 - `Experience` `<details>` open state is controlled via a `Set<number>` synced in `onToggle` (index 0 open initially).
-- Role durations are computed at render with `formatPeriod` (`utils/date.ts`) from `MM/DD/YYYY` period strings.
+- Role durations are computed at render with `formatPeriod`, year ranges with `formatRange` (`utils/date.ts`); `parseDate` reads the `MM/DD/YYYY` period strings explicitly (dayjs has no custom-format parsing without a plugin).
 - `_app.tsx` — loads Yandex.Metrika analytics only when `NODE_ENV === 'production'`; hides `PrintResume`/`Footer` on 404.
 - `tests/jest.setup.tsx` mocks `next/image` (static imports become `static-import.png`) and `next/link`.
 

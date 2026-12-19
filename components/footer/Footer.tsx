@@ -1,8 +1,7 @@
 import React from 'react'
 
-import Link from 'next/link'
-
-import { buildEmail, useSiteData } from '@/utils'
+import { ExternalLink } from '@/components/external-link'
+import { buildEmail, SOURCE_URL, useSiteData } from '@/utils'
 
 import styles from './styles.module.sass'
 
@@ -10,13 +9,13 @@ export const Footer: React.FC = () => {
     const data = useSiteData()
 
     const sayHi = () => {
-        window.location.href = `mailto:${buildEmail(data?.emailParts)}`
+        window.location.href = `mailto:${buildEmail(data.emailParts)}`
     }
 
     return (
         <footer className={styles.footer}>
             <span>
-                {`Based in ${data?.biography?.location?.split(',')[0]} · Open to a good conversation. `}
+                {`Based in ${data.biography.location.split(',')[0]} · Open to a good conversation. `}
                 <button
                     className={'textLink'}
                     type={'button'}
@@ -28,16 +27,14 @@ export const Footer: React.FC = () => {
             </span>
             <span className={styles.small}>
                 {'© '}
-                {new Date().getFullYear()} {data?.biography?.name}
+                {new Date().getFullYear()} {data.biography.name}
                 {' · This site is '}
-                <Link
+                <ExternalLink
                     className={'textLink'}
-                    href={'https://github.com/miksrv/miksoft.pro'}
-                    target={'_blank'}
-                    rel={'noopener noreferrer'}
+                    href={SOURCE_URL}
                 >
                     {'open source'}
-                </Link>
+                </ExternalLink>
             </span>
         </footer>
     )

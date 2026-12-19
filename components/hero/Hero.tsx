@@ -18,20 +18,20 @@ export const Hero: React.FC = () => {
                     src={avatarPic}
                     width={80}
                     height={80}
-                    alt={data?.biography?.name ?? ''}
+                    alt={data.biography.name}
                     priority
                 />
                 <div>
-                    <h1>{data?.biography?.name}</h1>
-                    <p className={styles.roleLine}>{data?.biography?.title}</p>
+                    <h1>{data.biography.name}</h1>
+                    <p className={styles.roleLine}>{data.biography.title}</p>
                     <p className={styles.geoLine}>
-                        {data?.biography?.location}
+                        {data.biography.location}
                         {' · '}
-                        {data?.biography?.timezone}
+                        {data.biography.timezone}
                     </p>
                 </div>
             </div>
-            <p className={styles.lead}>{data?.biography?.lead}</p>
+            <p className={styles.lead}>{data.biography.lead}</p>
         </header>
     )
 }

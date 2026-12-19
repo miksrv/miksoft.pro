@@ -11,7 +11,7 @@ export const Stack: React.FC = () => {
         <section aria-label={'Stack'}>
             <h2 className={'sectionLabel'}>{'Stack'}</h2>
             <dl className={styles.stack}>
-                {data?.stack?.map((row) => (
+                {data.stack.map((row) => (
                     <React.Fragment key={row.group}>
                         <dt>{row.group}</dt>
                         <dd>{row.items}</dd>

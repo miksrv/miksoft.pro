@@ -1,15 +1,15 @@
-'use client'
-
 import React, { createContext, useContext } from 'react'
 
 import data from '@/public/data.json'
 
-export type SiteDataType = typeof data | null
+export type SiteData = typeof data
 
-const DataContext = createContext<SiteDataType>(null)
+// data.json is bundled at build time, so the context always has a value:
+// the provider exists to let tests (or a future page) supply other data.
+const DataContext = createContext<SiteData>(data)
 
-export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    return <DataContext.Provider value={data}>{children}</DataContext.Provider>
-}
+export const DataProvider: React.FC<{ children: React.ReactNode; value?: SiteData }> = ({ children, value = data }) => (
+    <DataContext.Provider value={value}>{children}</DataContext.Provider>
+)
 
-export const useSiteData = () => useContext(DataContext)
+export const useSiteData = (): SiteData => useContext(DataContext)

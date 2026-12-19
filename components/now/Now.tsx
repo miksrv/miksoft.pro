@@ -1,12 +1,21 @@
 import React, { useRef, useState } from 'react'
 
-import Link from 'next/link'
-
-import { buildEmail, downloadVCard, useSiteData } from '@/utils'
+import { ExternalLink } from '@/components/external-link'
+import { buildEmail, downloadVCard, SITE_URL, useSiteData } from '@/utils'
 
 import { renderBold } from './utils'
 
 import styles from './styles.module.sass'
+
+const ActionButton: React.FC<{ label: string; onClick: () => void }> = ({ label, onClick }) => (
+    <button
+        className={'textLink'}
+        type={'button'}
+        onClick={onClick}
+    >
+        {label}
+    </button>
+)
 
 export const Now: React.FC = () => {
     const data = useSiteData()
@@ -16,7 +25,7 @@ export const Now: React.FC = () => {
     const emailRef = useRef<HTMLElement>(null)
 
     const revealEmail = () => {
-        const address = buildEmail(data?.emailParts)
+        const address = buildEmail(data.emailParts)
         setEmail(address)
         window.location.href = `mailto:${address}`
     }
@@ -26,7 +35,7 @@ export const Now: React.FC = () => {
             await navigator.clipboard.writeText(email)
             setCopied(true)
         } catch {
-            // Clipboard API refused — select the text so the user can copy it
+            // Clipboard API refused: select the text so the user can copy it
             const selection = window.getSelection()
             if (emailRef.current && selection) {
                 const range = document.createRange()
@@ -39,20 +48,61 @@ export const Now: React.FC = () => {
 
     const saveContact = async () => {
         await downloadVCard({
-            name: data?.biography?.name ?? '',
-            title: data?.biography?.title ?? '',
-            email: buildEmail(data?.emailParts),
-            links: ['https://miksoft.pro', ...(data?.contactLinks?.map((item) => item.link) ?? [])]
+            name: data.biography.name,
+            title: data.biography.title,
+            email: buildEmail(data.emailParts),
+            links: [SITE_URL, ...data.contactLinks.map((item) => item.link)]
         })
     }
+
+    const links: Array<{ key: string; node: React.ReactNode }> = [
+        ...data.contactLinks.map((item) => ({
+            key: item.link,
+            node: (
+                <ExternalLink
+                    className={'textLink'}
+                    href={item.link}
+                >
+                    {item.label}
+                </ExternalLink>
+            )
+        })),
+        {
+            key: 'email',
+            node: (
+                <ActionButton
+                    label={'Email'}
+                    onClick={revealEmail}
+                />
+            )
+        },
+        {
+            key: 'resume',
+            node: (
+                <ActionButton
+                    label={'Resume (PDF)'}
+                    onClick={() => window.print()}
+                />
+            )
+        },
+        {
+            key: 'vcard',
+            node: (
+                <ActionButton
+                    label={'Save contact'}
+                    onClick={saveContact}
+                />
+            )
+        }
+    ]
 
     return (
         <section aria-label={'About'}>
             <h2 className={'sectionLabel'}>{'Now'}</h2>
 
             <div className={styles.prose}>
-                {data?.biography?.now?.map((paragraph) => (
-                    <p key={paragraph.slice(0, 24)}>{renderBold(paragraph)}</p>
+                {data.biography.now.map((paragraph) => (
+                    <p key={paragraph}>{renderBold(paragraph)}</p>
                 ))}
             </div>
 
@@ -60,8 +110,8 @@ export const Now: React.FC = () => {
                 className={styles.links}
                 aria-label={'Contact links'}
             >
-                {data?.contactLinks?.map((item, index) => (
-                    <React.Fragment key={item.link}>
+                {links.map(({ key, node }, index) => (
+                    <React.Fragment key={key}>
                         {index > 0 && (
                             <span
                                 className={styles.sep}
@@ -70,70 +120,18 @@ export const Now: React.FC = () => {
                                 {'·'}
                             </span>
                         )}
-                        <Link
-                            className={'textLink'}
-                            href={item.link}
-                            target={'_blank'}
-                            rel={'noopener noreferrer'}
-                        >
-                            {item.label}
-                        </Link>
+                        {node}
                     </React.Fragment>
                 ))}
-                <span
-                    className={styles.sep}
-                    aria-hidden={'true'}
-                >
-                    {'·'}
-                </span>
-                <button
-                    className={'textLink'}
-                    type={'button'}
-                    onClick={revealEmail}
-                >
-                    {'Email'}
-                </button>
-                <span
-                    className={styles.sep}
-                    aria-hidden={'true'}
-                >
-                    {'·'}
-                </span>
-                <a
-                    className={'textLink'}
-                    href={'/'}
-                    onClick={(event) => {
-                        event.preventDefault()
-                        window.print()
-                    }}
-                >
-                    {'Resume (PDF)'}
-                </a>
-                <span
-                    className={styles.sep}
-                    aria-hidden={'true'}
-                >
-                    {'·'}
-                </span>
-                <button
-                    className={'textLink'}
-                    type={'button'}
-                    onClick={saveContact}
-                >
-                    {'Save contact'}
-                </button>
             </nav>
 
             {!!email && (
                 <div className={styles.emailReveal}>
                     <code ref={emailRef}>{email}</code>
-                    <button
-                        className={'textLink'}
-                        type={'button'}
+                    <ActionButton
+                        label={copied ? 'Copied' : 'Copy'}
                         onClick={copyEmail}
-                    >
-                        {copied ? 'Copied' : 'Copy'}
-                    </button>
+                    />
                 </div>
             )}
         </section>

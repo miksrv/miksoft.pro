@@ -44,12 +44,12 @@ describe('Now Component', () => {
         expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument()
     })
 
-    it('opens the print dialog for the resume link', () => {
+    it('opens the print dialog for the resume button', () => {
         const print = jest.fn()
         Object.assign(window, { print })
 
         renderNow()
-        fireEvent.click(screen.getByRole('link', { name: 'Resume (PDF)' }))
+        fireEvent.click(screen.getByRole('button', { name: 'Resume (PDF)' }))
 
         expect(print).toHaveBeenCalled()
     })
