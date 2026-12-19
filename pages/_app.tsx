@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { AppProps } from 'next/app'
 import { Hanken_Grotesk } from 'next/font/google'
 import Head from 'next/head'
@@ -11,6 +9,8 @@ import { DataProvider, ThemeProvider } from '@/utils'
 
 import '@/styles/theme.css'
 import '@/styles/globals.sass'
+
+const METRIKA_ID = 67613284
 
 const hankenGrotesk = Hanken_Grotesk({
     display: 'swap',
@@ -114,7 +114,7 @@ const App = ({ Component, pageProps }: AppProps) => {
                             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
                             (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
-                            ym(67613284, "init", {
+                            ym(${METRIKA_ID}, "init", {
                                 clickmap:true,
                                 referrer: document.referrer,
                                 url: location.href,
@@ -127,7 +127,7 @@ const App = ({ Component, pageProps }: AppProps) => {
                         <div>
                             {/* eslint-disable-next-line next/no-img-element */}
                             <img
-                                src={'https://mc.yandex.ru/watch/67613284'}
+                                src={`https://mc.yandex.ru/watch/${METRIKA_ID}`}
                                 style={{ position: 'absolute', left: '-9999px' }}
                                 alt={''}
                             />

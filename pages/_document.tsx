@@ -1,14 +1,15 @@
 import { Head, Html, Main, NextScript } from 'next/document'
 
 import data from '@/public/data.json'
+import { SITE_URL } from '@/utils/constants'
 
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: data.biography.name,
     jobTitle: data.biography.title,
-    url: 'https://miksoft.pro',
-    image: 'https://miksoft.pro/avatar.webp',
+    url: SITE_URL,
+    image: `${SITE_URL}/avatar.webp`,
     address: {
         '@type': 'PostalAddress',
         addressLocality: data.biography.location

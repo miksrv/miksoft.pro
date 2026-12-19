@@ -3,7 +3,7 @@ import React from 'react'
 import { NextSeo } from 'next-seo'
 
 import { Experience, Hero, Now, Projects, Stack } from '@/components'
-import { useSiteData } from '@/utils'
+import { SITE_HOST, SITE_URL, useSiteData } from '@/utils'
 
 const MainPage: React.FC = () => {
     const data = useSiteData()
@@ -11,26 +11,26 @@ const MainPage: React.FC = () => {
     return (
         <>
             <NextSeo
-                title={data?.seo?.title}
-                description={data?.seo?.description}
-                canonical={'https://miksoft.pro/'}
+                title={data.seo.title}
+                description={data.seo.description}
+                canonical={`${SITE_URL}/`}
                 openGraph={{
                     type: 'profile',
-                    url: 'https://miksoft.pro/',
+                    url: `${SITE_URL}/`,
                     profile: {
-                        firstName: data?.biography?.name?.split(' ')[0],
-                        lastName: data?.biography?.name?.split(' ').slice(1).join(' ')
+                        firstName: data.biography.name.split(' ')[0],
+                        lastName: data.biography.name.split(' ').slice(1).join(' ')
                     },
                     images: [
                         {
-                            alt: data?.seo?.title,
+                            alt: data.seo.title,
                             height: 630,
-                            url: 'https://miksoft.pro/og-image.png',
+                            url: `${SITE_URL}/og-image.png`,
                             width: 1200
                         }
                     ],
                     locale: 'en-US',
-                    siteName: 'miksoft.pro'
+                    siteName: SITE_HOST
                 }}
                 twitter={{ cardType: 'summary_large_image' }}
             />

@@ -29,7 +29,7 @@ yarn test
 yarn build    # static site in /out
 ```
 
-Requires Node.js 20 (see `.nvmrc`) and Yarn 4.
+Requires Node.js 24 (see `.nvmrc`) and Yarn 4.
 
 ## Previous version
 

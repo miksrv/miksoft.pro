@@ -1,11 +1,10 @@
 import React from 'react'
 
 import Image from 'next/image'
-import Link from 'next/link'
 
+import { ExternalLink } from '@/components/external-link'
 import { Icon } from '@/components/icon'
-import { useSiteData } from '@/utils'
-import { cn } from '@/utils/tools'
+import { cn, useSiteData } from '@/utils'
 
 import styles from './styles.module.sass'
 
@@ -37,16 +36,16 @@ const ExternalArrow: React.FC = () => (
 
 export const Projects: React.FC = () => {
     const data = useSiteData()
-    const projects = data?.projects
+    const projects = data.projects
 
-    const github = data?.contactLinks?.find((item) => item.icon === 'github')
+    const github = data.contactLinks.find((item) => item.icon === 'github')
 
     return (
         <section aria-label={'Projects'}>
             <h2 className={'sectionLabel'}>{'Projects'}</h2>
 
             <div className={styles.grid}>
-                {projects?.featured?.map((project) => (
+                {projects.featured.map((project) => (
                     <article
                         key={project.title}
                         className={cn(styles.card, 'wide' in project && !!project.wide && styles.wide)}
@@ -57,13 +56,7 @@ export const Projects: React.FC = () => {
                                 size={20}
                             />
                             <h3>
-                                <Link
-                                    href={project.link}
-                                    target={'_blank'}
-                                    rel={'noopener noreferrer'}
-                                >
-                                    {project.title}
-                                </Link>
+                                <ExternalLink href={project.link}>{project.title}</ExternalLink>
                             </h3>
                             <span className={styles.arrow}>
                                 <ExternalArrow />
@@ -74,15 +67,13 @@ export const Projects: React.FC = () => {
                         {'parts' in project && !!project.parts?.length && (
                             <div className={styles.parts}>
                                 {project.parts.map((part) => (
-                                    <Link
+                                    <ExternalLink
                                         key={part.link}
                                         className={styles.pill}
                                         href={part.link}
-                                        target={'_blank'}
-                                        rel={'noopener noreferrer'}
                                     >
                                         {part.label} <ExternalArrow />
-                                    </Link>
+                                    </ExternalLink>
                                 ))}
                             </div>
                         )}
@@ -91,13 +82,9 @@ export const Projects: React.FC = () => {
             </div>
 
             <ul className={styles.list}>
-                {projects?.more?.map((project) => (
+                {projects.more.map((project) => (
                     <li key={project.title}>
-                        <Link
-                            href={project.link}
-                            target={'_blank'}
-                            rel={'noopener noreferrer'}
-                        >
+                        <ExternalLink href={project.link}>
                             <span className={styles.listIcon}>
                                 <ProjectIcon
                                     icon={'icon' in project ? project.icon : undefined}
@@ -109,21 +96,19 @@ export const Projects: React.FC = () => {
                             <span className={styles.arrow}>
                                 <ExternalArrow />
                             </span>
-                        </Link>
+                        </ExternalLink>
                     </li>
                 ))}
             </ul>
 
             {github && (
                 <p className={styles.moreLink}>
-                    <Link
+                    <ExternalLink
                         className={'textLink'}
                         href={github.link}
-                        target={'_blank'}
-                        rel={'noopener noreferrer'}
                     >
                         {'More on GitHub →'}
-                    </Link>
+                    </ExternalLink>
                 </p>
             )}
         </section>

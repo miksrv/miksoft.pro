@@ -1,18 +1,9 @@
 import React, { useState } from 'react'
 
-import Link from 'next/link'
-
-import { useSiteData } from '@/utils'
-import { formatDate, formatPeriod } from '@/utils/date'
+import { ExternalLink } from '@/components/external-link'
+import { formatPeriod, formatRange, useSiteData } from '@/utils'
 
 import styles from './styles.module.sass'
-
-const periodLabel = (period: string[]): string => {
-    const start = formatDate(period[0], 'YYYY')
-    const end = period[1] ? formatDate(period[1], 'YYYY') : 'now'
-
-    return `${start} — ${end}`
-}
 
 const Chevron: React.FC = () => (
     <svg
@@ -48,14 +39,14 @@ export const Experience: React.FC = () => {
         })
     }
 
-    const linkedIn = data?.contactLinks?.find((item) => item.icon === 'linkedin')
+    const linkedIn = data.contactLinks.find((item) => item.icon === 'linkedin')
 
     return (
         <section aria-label={'Experience'}>
             <h2 className={'sectionLabel'}>{'Experience'}</h2>
 
             <ul className={styles.rows}>
-                {data?.experience?.map((item, index) => (
+                {data.experience.map((item, index) => (
                     <li key={`${item.role}-${item.period[0]}`}>
                         <details
                             open={opened.has(index)}
@@ -76,7 +67,7 @@ export const Experience: React.FC = () => {
                                     </span>
                                 </span>
                                 <span className={styles.when}>
-                                    {periodLabel(item.period)}
+                                    {formatRange(item.period)}
                                     {' · '}
                                     {formatPeriod(item.period)}
                                 </span>
@@ -85,18 +76,18 @@ export const Experience: React.FC = () => {
                             <div className={styles.body}>
                                 <ul>
                                     {item.bullets.map((bullet) => (
-                                        <li key={bullet.slice(0, 24)}>{bullet}</li>
+                                        <li key={bullet}>{bullet}</li>
                                     ))}
                                 </ul>
-                                {!!item.stack?.length && <p className={styles.stack}>{item.stack.join(', ')}</p>}
+                                {!!item.stack.length && <p className={styles.stack}>{item.stack.join(', ')}</p>}
                             </div>
                         </details>
                     </li>
                 ))}
-                {data?.earlierRoles && (
+                {data.earlierRoles && (
                     <li className={styles.earlier}>
                         <span className={styles.rowMain}>{data.earlierRoles.label}</span>
-                        <span className={styles.when}>{periodLabel(data.earlierRoles.period)}</span>
+                        <span className={styles.when}>{formatRange(data.earlierRoles.period)}</span>
                     </li>
                 )}
             </ul>
@@ -104,14 +95,12 @@ export const Experience: React.FC = () => {
             {linkedIn && (
                 <p className={styles.moreLink}>
                     {'Full history on '}
-                    <Link
+                    <ExternalLink
                         className={'textLink'}
                         href={linkedIn.link}
-                        target={'_blank'}
-                        rel={'noopener noreferrer'}
                     >
                         {'LinkedIn'}
-                    </Link>
+                    </ExternalLink>
                 </p>
             )}
         </section>

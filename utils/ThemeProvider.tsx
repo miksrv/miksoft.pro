@@ -22,17 +22,18 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
     }, [])
 
+    // Side effects stay out of the setState updater: React may call an updater twice.
     const toggleTheme = () => {
-        setTheme((prev) => {
-            const next: Theme = prev === 'dark' ? 'light' : 'dark'
-            document.documentElement.setAttribute('data-theme', next)
-            try {
-                localStorage.setItem('theme', next)
-            } catch (e) {
-                console.error(e)
-            }
-            return next
-        })
+        const next: Theme = theme === 'dark' ? 'light' : 'dark'
+
+        setTheme(next)
+        document.documentElement.setAttribute('data-theme', next)
+
+        try {
+            localStorage.setItem('theme', next)
+        } catch {
+            // Storage blocked (private mode): the theme still applies for this visit
+        }
     }
 
     return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>

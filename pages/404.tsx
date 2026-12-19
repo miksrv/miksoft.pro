@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { NextPage } from 'next'
 import Image from 'next/image'
@@ -8,11 +8,9 @@ import { NextSeo } from 'next-seo'
 import { StarField } from '@/components'
 import astronaut from '@/public/astronaut.webp'
 
-type NotFoundProps = object
-
 // The starfield lives here now — an astronomy-themed easter egg,
 // kept off the main page to leave it quiet and professional.
-const NotFound: NextPage<NotFoundProps> = () => {
+const NotFound: NextPage = () => {
     const [starCount, setStarCount] = useState(1000)
 
     useEffect(() => {
@@ -27,12 +25,7 @@ const NotFound: NextPage<NotFoundProps> = () => {
                 nofollow={true}
                 noindex={true}
             />
-            <StarField
-                starCount={starCount}
-                starColor={[255, 255, 255]}
-                speedFactor={0.05}
-                backgroundColor={'black'}
-            />
+            <StarField starCount={starCount} />
             <div className={'container'}>
                 <h1>{'404 - Lost in Space'}</h1>
                 <h2>{'Oops! This page drifted off into a black hole'}</h2>

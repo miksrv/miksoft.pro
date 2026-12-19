@@ -1,4 +1,5 @@
 export { Experience } from './experience'
+export { ExternalLink } from './external-link'
 export { Footer } from './footer'
 export { Hero } from './hero'
 export { Icon, iconNames, type IconTypes } from './icon'

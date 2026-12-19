@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { fireEvent, render, screen } from '@testing-library/react'
 
 import data from '@/public/data.json'
@@ -41,7 +39,7 @@ describe('Experience Component', () => {
     it('renders badges for contract and part-time roles', () => {
         renderExperience()
 
-        expect(screen.getByText('Transition contract')).toBeInTheDocument()
+        expect(screen.getByText('Contract')).toBeInTheDocument()
         expect(screen.getByText('Part-time')).toBeInTheDocument()
     })
 
