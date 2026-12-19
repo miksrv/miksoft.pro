@@ -1,20 +1,28 @@
 # Changelog
 
+## 3.1.0
+
+### Minor Changes
+
+- Title is now Principal Engineer · Engineering Lead; bio, lead and SEO description rewritten around architecture, team leadership and delivery
+- Experience: team sizes, scale and delivered systems for every role; the current role covers delivery of 3–4 concurrent projects and the three MCP servers
+- Projects: descriptions checked against each repository; Pocket Factory and Steel Front added, portfolio template removed
+- Footer location comes from site data; regenerated OpenGraph image
+- Container widened from 720px to 760px
+- "Resume (PDF)" is a button instead of a link
+- `useSiteData()` is never null; `ExternalLink` component for off-site links; shared `formatRange` and explicit `parseDate`
+- Fixed duration plurals ("1 mo"), theme toggle side effects, unused icons and duplicated constants
+- Node 24 LTS (Node 20 is end of life), Yarn 4.19.0, Next.js 16.5.3 and patch updates of dev tooling
+
 ## 3.0.1
 
-### Content
+### Patch Changes
 
 - Experience: leadership, backend and AI-tooling highlights for the current role; the overlapping contract is labeled as a transition engagement; 20+ years
 - Projects: observatory card expanded (FITS pipeline, API, INDI roof driver), UI Kit and portfolio template featured, Moon widget and AI Telegram bots added
 - Stack: AI row rewritten around Claude Code, agentic workflows and MCP servers
-
-### UI
-
 - Container widened from 640px to 720px
 - Stretched `↗` glyphs in Projects replaced with an SVG external-link arrow
-
-### SEO and performance
-
 - Section labels are now `h2` headings
 - Added canonical URL, `og:url`, `og:type: profile`, image alt, Twitter large card; fixed deduplicated `theme-color` metas (dark + light)
 - JSON-LD `knowsAbout` is an array; added `description`
@@ -22,9 +30,6 @@
 - Cleaned up `robots.txt`, `sitemap.xml` (`lastmod`) and `site.webmanifest`
 - Added `public/.htaccess`: custom 404 page, long-term caching for hashed assets, gzip
 - Removed the production `reportWebVitals` console logging
-
-### Dependencies
-
 - Next.js 16.4.5, React 19.3.1 and minor/patch updates of dev tooling
 
 ## 3.0.0
